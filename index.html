@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard WebGIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="bg-gray-100 font-sans">
+    <nav class="navbar">
+      <div class="logo">Café yang ada di Samarinda Kota</div>
+      <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+      <ul class="menu">
+        <li>
+          <a href="https://timothyyo.github.io/WebGis-Caffe-di-Samarinda/"
+            >Home</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <div class="container mx-auto mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Peta -->
+      <div class="bg-white p-4 shadow rounded">
+        <h2 class="text-lg font-semibold mb-4">Peta Interaktif</h2>
+        <iframe
+          src="https://timothyyo.github.io/WebGis-Caffe-di-Samarinda/"
+          class="w-full h-80 border rounded"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- Chart -->
+      <div class="bg-white p-4 shadow rounded">
+        <h2 class="text-lg font-semibold mb-4">
+          Diagram Jumlah Café per Kecamatan
+        </h2>
+        <canvas id="stackedBarChart" width="800" height="400"></canvas>
+      </div>
+
+      <script>
+        const labels = [
+          "Loa Janan Ilir",
+          "Sungai Kunjang",
+          "Samarinda Utara",
+          "Samarinda Ulu",
+          "Samarinda Kota",
+          "Palaran",
+          "Sambutan",
+          "Samarinda Sebrang",
+          "Sungai Pinang",
+          "Samarinda Ilir",
+        ];
+
+        const dataCafe = {
+          "Total Café": [0, 10, 1, 27, 9, 0, 0, 0, 13, 0],
+        };
+
+        const cafeColors = {
+          "Total Café": "teal",
+        };
+
+        const datasets = Object.keys(dataCafe).map((cafe) => ({
+          label: cafe,
+          data: dataCafe[cafe],
+          backgroundColor: cafeColors[cafe],
+          borderColor: cafeColors[cafe],
+          borderWidth: 1,
+        }));
+
+        const ctx = document.getElementById("stackedBarChart").getContext("2d");
+        const stackedBarChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: datasets,
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { position: "top" },
+            },
+            scales: {
+              x: { stacked: true },
+              y: { stacked: true, beginAtZero: true },
+            },
+          },
+        });
+      </script>
+    </div>
+
+    <!-- Tabel -->
+    <div class="container mx-auto mt-6 bg-white p-4 shadow rounded">
+      <h2 class="text-lg font-semibold mb-4">Data Tabel Café</h2>
+      <div class="overflow-y-auto border rounded">
+        <table class="table-auto w-full border">
+          <thead class="bg-gray-200">
+            <tr>
+              <th class="px-4 py-2 border border-gray-300">Kecamatan</th>
+              <th class="px-4 py-2 border border-gray-300">Jumlah Café</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="px-4 py-2 border">Loa Janan Ilir</td>
+              <td class="px-4 py-2 border">0</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 border">Sungai Kunjang</td>
+              <td class="px-4 py-2 border">10</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 border">Samarinda Utara</td>
+              <td class="px-4 py-2 border">1</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 border">Samarinda Ulu</td>
+              <td class="px-4 py-2 border">27</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 border">Samarinda Kota</td>
+              <td class="px-4 py-2 border">9</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 border">Palaran</td>
+              <td class="px-4 py-2 border">0</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 border">Sambutan</td>
+              <td class="px-4 py-2 border">0</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 border">Samarinda Sebrang</td>
+              <td class="px-4 py-2 border">0</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 border">Sungai Pinang</td>
+              <td class="px-4 py-2 border">13</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2 border">Samarinda Ilir</td>
+              <td class="px-4 py-2 border">0</td>
+            </tr>
+            <tr class="bg-gray-100 font-bold">
+              <td class="px-4 py-2 border">Total</td>
+              <td class="px-4 py-2 border">60</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
